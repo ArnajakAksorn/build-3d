@@ -45,8 +45,9 @@ export function SceneCanvas({ children }: SceneCanvasProps) {
       <OrbitControls 
         enableDamping 
         dampingFactor={0.05}
-        minDistance={2}
+        minDistance={0.3}
         maxDistance={10}
+        zoomSpeed={1.2}
       />
       
       {/* Children components (HandModel, ElectricField, etc.) */}

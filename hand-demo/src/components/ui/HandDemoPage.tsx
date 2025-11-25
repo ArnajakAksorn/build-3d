@@ -2,6 +2,7 @@ import { SceneCanvas } from '../3d/SceneCanvas';
 import { HandModel } from '../3d/HandModel';
 import { ElectricField } from '../3d/ElectricField';
 import { useSelectionStore } from '../../state/selectionStore';
+import { getHandPart } from '../../data/handParts';
 import './HandDemoPage.css';
 
 /**
@@ -10,7 +11,10 @@ import './HandDemoPage.css';
  * - 3D canvas with hand model and optional electric field effect
  */
 export function HandDemoPage() {
-  const { selectedElement, electricFieldEnabled, toggleElectricField } = useSelectionStore();
+  const { selectedElement, selectedPartId, electricFieldEnabled, toggleElectricField } = useSelectionStore();
+  
+  // Get the part information if a specific part is selected
+  const selectedPart = selectedPartId ? getHandPart(selectedPartId) : null;
   
   return (
     <div className="hand-demo-page">
@@ -21,10 +25,19 @@ export function HandDemoPage() {
         <div className="status-section">
           <h3>Status</h3>
           <p className="selection-status">
-            <strong>Selected:</strong> {selectedElement || 'None'}
+            <strong>Selected:</strong>{' '}
+            {selectedPart ? (
+              <span>
+                {selectedPart.labelTh} ({selectedPart.labelEn})
+              </span>
+            ) : selectedElement ? (
+              selectedElement
+            ) : (
+              'None'
+            )}
           </p>
           <p className="hint">
-            💡 Click on the hand in 3D view to select/deselect it
+            💡 Click on fingers or palm to select specific parts
           </p>
         </div>
         
